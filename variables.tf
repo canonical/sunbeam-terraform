@@ -16,7 +16,7 @@
 variable "openstack-channel" {
   description = "Operator channel for OpenStack deployment"
   type        = string
-  default     = "2026.1/stable"
+  default     = "2026.2/beta"
 }
 
 variable "mysql-channel" {
@@ -72,7 +72,7 @@ variable "mysql-router-revision" {
 variable "base" {
   description = "Default operator base"
   type        = string
-  default     = "ubuntu@24.04"
+  default     = "ubuntu@26.04"
 }
 
 variable "mysql-base" {
@@ -682,7 +682,7 @@ variable "enable-vault" {
 variable "vault-channel" {
   description = "Operator channel for Vault deployment"
   type        = string
-  default     = "1.18/stable"
+  default     = "2.0/stable"
 }
 
 variable "vault-revision" {
@@ -917,7 +917,7 @@ variable "manila-cephfs-config" {
 variable "ldap-channel" {
   description = "Operator channel for Keystone LDAP deployment"
   type        = string
-  default     = "2026.1/stable"
+  default     = "2026.2/beta"
 }
 
 variable "ldap-revision" {
@@ -953,7 +953,7 @@ variable "octavia-to-tls-provider" {
 variable "manual-tls-certificates-channel" {
   description = "Operator channel for Manual Tls Certificates deployment"
   type        = string
-  default     = "latest/stable"
+  default     = "1/stable"
 }
 
 variable "manual-tls-certificates-revision" {
@@ -1018,7 +1018,7 @@ variable "enable-observability" {
 
 variable "opentelemetry-collector-channel" {
   type        = string
-  default     = "2/stable"
+  default     = "0.130/stable"
   description = "Operator channel for opentelemetry-collector deployment"
 }
 
@@ -1115,7 +1115,7 @@ variable "enable-consul-storage" {
 variable "consul-channel" {
   description = "Operator channel for Consul K8S deployment"
   type        = string
-  default     = null
+  default     = "2.1/stable"
 }
 
 variable "consul-revision" {
@@ -1238,7 +1238,7 @@ variable "enable-cloudkitty" {
 variable "cloudkitty-channel" {
   description = "Operator channel for Cloudkitty deployment"
   type        = string
-  default     = "2026.1/stable"
+  default     = "2026.2/beta"
 }
 
 variable "cloudkitty-revision" {
