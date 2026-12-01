@@ -2334,7 +2334,7 @@ resource "juju_application" "observability-agent" {
 
   charm {
     name     = "opentelemetry-collector-k8s"
-    base     = var.base
+    base     = var.opentelemetry-collector-base
     channel  = var.opentelemetry-collector-channel
     revision = var.opentelemetry-collector-revision
   }
@@ -2398,7 +2398,7 @@ resource "juju_application" "observability-agent-infra" {
 
   charm {
     name     = "opentelemetry-collector-k8s"
-    base     = var.base
+    base     = var.opentelemetry-collector-base
     channel  = var.opentelemetry-collector-channel
     revision = var.opentelemetry-collector-revision
   }

@@ -1018,8 +1018,14 @@ variable "enable-observability" {
 
 variable "opentelemetry-collector-channel" {
   type        = string
-  default     = "2/stable"
+  default     = "0.130/stable"
   description = "Operator channel for opentelemetry-collector deployment"
+}
+
+variable "opentelemetry-collector-base" {
+  description = "Charm base for the Kubernetes OpenTelemetry collectors"
+  type        = string
+  default     = "ubuntu@26.04"
 }
 
 variable "opentelemetry-collector-revision" {
