@@ -72,7 +72,7 @@ variable "mysql-router-revision" {
 variable "base" {
   description = "Default operator base"
   type        = string
-  default     = "ubuntu@24.04"
+  default     = "ubuntu@26.04"
 }
 
 variable "mysql-base" {
@@ -685,6 +685,12 @@ variable "vault-channel" {
   default     = "1.18/stable"
 }
 
+variable "vault-base" {
+  description = "Operator base for Vault deployment"
+  type        = string
+  default     = "ubuntu@24.04"
+}
+
 variable "vault-revision" {
   description = "Operator channel revision for Vault deployment"
   type        = number
@@ -1018,8 +1024,14 @@ variable "enable-observability" {
 
 variable "opentelemetry-collector-channel" {
   type        = string
-  default     = "2/stable"
+  default     = "0.130/stable"
   description = "Operator channel for opentelemetry-collector deployment"
+}
+
+variable "opentelemetry-collector-base" {
+  description = "Charm base for the Kubernetes OpenTelemetry collectors"
+  type        = string
+  default     = "ubuntu@26.04"
 }
 
 variable "opentelemetry-collector-revision" {
