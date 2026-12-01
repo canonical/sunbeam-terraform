@@ -1433,7 +1433,7 @@ resource "juju_application" "vault" {
     name     = "vault-k8s"
     channel  = var.vault-channel
     revision = var.vault-revision
-    base     = var.base
+    base     = var.vault-base
   }
 
   config             = var.vault-config

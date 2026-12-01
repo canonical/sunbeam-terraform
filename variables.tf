@@ -72,7 +72,7 @@ variable "mysql-router-revision" {
 variable "base" {
   description = "Default operator base"
   type        = string
-  default     = "ubuntu@24.04"
+  default     = "ubuntu@26.04"
 }
 
 variable "mysql-base" {
@@ -683,6 +683,12 @@ variable "vault-channel" {
   description = "Operator channel for Vault deployment"
   type        = string
   default     = "1.18/stable"
+}
+
+variable "vault-base" {
+  description = "Operator base for Vault deployment"
+  type        = string
+  default     = "ubuntu@24.04"
 }
 
 variable "vault-revision" {
