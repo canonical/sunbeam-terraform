@@ -1624,28 +1624,30 @@ module "nova-ironic" {
 }
 
 module "ironic-conductor" {
-  depends_on                         = [module.single-mysql, module.many-mysql]
-  count                              = var.enable-ironic ? 1 : 0
-  source                             = "./modules/openstack-api"
-  charm                              = "ironic-conductor-k8s"
-  name                               = "ironic-conductor"
-  model-uuid                         = juju_model.sunbeam.uuid
-  trust                              = true
-  channel                            = var.ironic-conductor-channel == null ? var.openstack-channel : var.ironic-conductor-channel
-  revision                           = var.ironic-conductor-revision
-  rabbitmq                           = module.rabbitmq.name
-  mysql                              = local.mysql["ironic"]
-  keystone-credentials               = local.keystone-service-name
-  ingress-internal                   = ""
-  ingress-public                     = ""
-  scale                              = var.is-region-controller ? 0 : var.os-api-scale
-  mysql-router-channel               = var.mysql-router-channel
-  base                               = var.base
-  mysql-router-base                  = var.mysql-router-base
-  logging-app                        = local.observability-agent-name
-  mysql-router-logging-app           = local.observability-agent-infra-name
-  mysql-router-grafana-dashboard-app = local.observability-agent-infra-name
-  mysql-router-metrics-endpoint-app  = local.observability-agent-infra-name
+  depends_on                          = [module.single-mysql, module.many-mysql]
+  count                               = var.enable-ironic ? 1 : 0
+  source                              = "./modules/openstack-api"
+  charm                               = "ironic-conductor-k8s"
+  name                                = "ironic-conductor"
+  model-uuid                          = juju_model.sunbeam.uuid
+  trust                               = true
+  channel                             = var.ironic-conductor-channel == null ? var.openstack-channel : var.ironic-conductor-channel
+  revision                            = var.ironic-conductor-revision
+  rabbitmq                            = module.rabbitmq.name
+  mysql                               = local.mysql["ironic"]
+  keystone-credentials                = local.keystone-service-name
+  keystone-cacerts                    = local.keystone-service-name
+  external-cert-distributor-offer-url = var.external-cert-distributor-offer-url
+  ingress-internal                    = ""
+  ingress-public                      = ""
+  scale                               = var.is-region-controller ? 0 : var.os-api-scale
+  mysql-router-channel                = var.mysql-router-channel
+  base                                = var.base
+  mysql-router-base                   = var.mysql-router-base
+  logging-app                         = local.observability-agent-name
+  mysql-router-logging-app            = local.observability-agent-infra-name
+  mysql-router-grafana-dashboard-app  = local.observability-agent-infra-name
+  mysql-router-metrics-endpoint-app   = local.observability-agent-infra-name
   resource-configs = merge(var.ironic-conductor-config, {
   })
 }
@@ -1797,29 +1799,31 @@ resource "juju_integration" "nova-ironic-shards-to-ingress-internal" {
 }
 
 module "ironic-conductor-groups" {
-  for_each                           = var.enable-ironic ? var.ironic-conductor-groups : {}
-  depends_on                         = [module.single-mysql, module.many-mysql]
-  source                             = "./modules/openstack-api"
-  charm                              = "ironic-conductor-k8s"
-  name                               = "ironic-conductor-${each.key}"
-  model-uuid                         = juju_model.sunbeam.uuid
-  trust                              = true
-  channel                            = var.ironic-conductor-channel == null ? var.openstack-channel : var.ironic-conductor-channel
-  revision                           = var.ironic-conductor-revision
-  rabbitmq                           = module.rabbitmq.name
-  mysql                              = local.mysql["ironic"]
-  keystone-credentials               = local.keystone-service-name
-  ingress-internal                   = ""
-  ingress-public                     = ""
-  scale                              = var.is-region-controller ? 0 : var.os-api-scale
-  mysql-router-channel               = var.mysql-router-channel
-  base                               = var.base
-  mysql-router-base                  = var.mysql-router-base
-  logging-app                        = local.observability-agent-name
-  mysql-router-logging-app           = local.observability-agent-infra-name
-  mysql-router-grafana-dashboard-app = local.observability-agent-infra-name
-  mysql-router-metrics-endpoint-app  = local.observability-agent-infra-name
-  resource-configs                   = merge(var.ironic-conductor-config, each.value)
+  for_each                            = var.enable-ironic ? var.ironic-conductor-groups : {}
+  depends_on                          = [module.single-mysql, module.many-mysql]
+  source                              = "./modules/openstack-api"
+  charm                               = "ironic-conductor-k8s"
+  name                                = "ironic-conductor-${each.key}"
+  model-uuid                          = juju_model.sunbeam.uuid
+  trust                               = true
+  channel                             = var.ironic-conductor-channel == null ? var.openstack-channel : var.ironic-conductor-channel
+  revision                            = var.ironic-conductor-revision
+  rabbitmq                            = module.rabbitmq.name
+  mysql                               = local.mysql["ironic"]
+  keystone-credentials                = local.keystone-service-name
+  keystone-cacerts                    = local.keystone-service-name
+  external-cert-distributor-offer-url = var.external-cert-distributor-offer-url
+  ingress-internal                    = ""
+  ingress-public                      = ""
+  scale                               = var.is-region-controller ? 0 : var.os-api-scale
+  mysql-router-channel                = var.mysql-router-channel
+  base                                = var.base
+  mysql-router-base                   = var.mysql-router-base
+  logging-app                         = local.observability-agent-name
+  mysql-router-logging-app            = local.observability-agent-infra-name
+  mysql-router-grafana-dashboard-app  = local.observability-agent-infra-name
+  mysql-router-metrics-endpoint-app   = local.observability-agent-infra-name
+  resource-configs                    = merge(var.ironic-conductor-config, each.value)
 }
 
 # juju integrate ironic-conductor-<group>:ceph-rgw-ready microceph:ceph-rgw-ready
