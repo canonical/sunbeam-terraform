@@ -682,13 +682,13 @@ variable "enable-vault" {
 variable "vault-channel" {
   description = "Operator channel for Vault deployment"
   type        = string
-  default     = "1.18/stable"
+  default     = "2.0/stable"
 }
 
 variable "vault-base" {
-  description = "Operator base for Vault deployment"
+  description = "Operator base override for Vault deployment. If unset, use the default operator base."
   type        = string
-  default     = "ubuntu@24.04"
+  default     = null
 }
 
 variable "vault-revision" {

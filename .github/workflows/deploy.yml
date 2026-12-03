@@ -133,7 +133,7 @@ jobs:
               def charm_base: .base.name + "@" + .base.channel;
               .applications
               | (.keystone | charm_base == $base)
-                and (.vault | charm_base == "ubuntu@24.04")
+                and (.vault | charm_base == $base)
                 and (."consul-management" | charm_base == $base)
                 and (."consul-tenant" | charm_base == $base)
                 and (."consul-storage" | charm_base == $base)
