@@ -1130,6 +1130,12 @@ variable "consul-channel" {
   default     = null
 }
 
+variable "consul-base" {
+  description = "Operator base override for Consul K8S deployment. If unset, use the default operator base."
+  type        = string
+  default     = null
+}
+
 variable "consul-revision" {
   description = "Operator channel revision for Consul K8S deployment"
   type        = number

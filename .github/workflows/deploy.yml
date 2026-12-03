@@ -134,6 +134,9 @@ jobs:
               .applications
               | (.keystone | charm_base == $base)
                 and (.vault | charm_base == "ubuntu@24.04")
+                and (."consul-management" | charm_base == $base)
+                and (."consul-tenant" | charm_base == $base)
+                and (."consul-storage" | charm_base == $base)
                 and (.rabbitmq | .version | startswith("4."))
             '
       - name: Collect juju status

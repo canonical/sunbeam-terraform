@@ -2626,6 +2626,7 @@ module "consul-management" {
   source            = "./modules/consul"
   model-uuid        = juju_model.sunbeam.uuid
   name              = "consul-management"
+  base              = coalesce(var.consul-base, var.base)
   scale             = var.ha-scale
   channel           = var.consul-channel
   revision          = var.consul-revision
@@ -2638,6 +2639,7 @@ module "consul-tenant" {
   source            = "./modules/consul"
   model-uuid        = juju_model.sunbeam.uuid
   name              = "consul-tenant"
+  base              = coalesce(var.consul-base, var.base)
   scale             = var.ha-scale
   channel           = var.consul-channel
   revision          = var.consul-revision
@@ -2650,6 +2652,7 @@ module "consul-storage" {
   source            = "./modules/consul"
   model-uuid        = juju_model.sunbeam.uuid
   name              = "consul-storage"
+  base              = coalesce(var.consul-base, var.base)
   scale             = var.ha-scale
   channel           = var.consul-channel
   revision          = var.consul-revision
